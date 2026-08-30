@@ -49,15 +49,19 @@ export type SearchDirection = 'next-rise' | 'next-set';
 export interface MoonIllumination {
   /** Fraction of the disc lit, 0 (new) to 1 (full). */
   readonly fraction: number;
-  /** Age in the synodic cycle, 0 to 360 degrees from new moon. */
+  /** Sun-Earth-Moon angle, 0 (full) to 180 (new) degrees. */
   readonly phaseAngle: Degrees;
-  /**
-   * Position angle of the bright limb. This is what lets a learner use the
-   * moon's horns as a pointer toward the sun, and thus toward south (north in
-   * the southern hemisphere).
-   */
-  readonly brightLimbAngle: Degrees;
 }
+
+/*
+ * DELIBERATELY ABSENT: position angle of the bright limb, which the "moon's
+ * horns point to the sun, and so to south" skill will need. astronomy-engine's
+ * Illumination() does not provide it and it must be derived from the sun and
+ * moon equatorial positions. That is real work with its own correctness risk,
+ * it belongs to a phase-3 skill, and speccing it now on an unverified
+ * assumption is exactly the kind of guess this contract exists to prevent.
+ * Adding it is an architectural change: escalate, do not improvise.
+ */
 
 export interface EphemerisPort {
   /** Apparent alt/az including atmospheric refraction. */
